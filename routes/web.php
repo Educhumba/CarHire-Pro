@@ -42,9 +42,9 @@ Route::get('/dashboard', function () {
 */
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
 Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show');
-Route::post('/bookings/{car}', [BookingController::class, 'store'])->name('bookings.store');
 
 Route::middleware(['auth'])->group(function () {
+    Route::post('/bookings/{car}', [BookingController::class, 'store'])->name('bookings.store');
 
     /*
     |--------------------------------------------------------------------------

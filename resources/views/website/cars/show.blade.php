@@ -143,13 +143,24 @@
                                         </div>
                                     </div>
 
-                                    <button type="submit" 
-                                            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl font-black text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center space-x-3 group">
-                                        <span>Book This {{ $car->brand }} Now</span>
-                                        <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                                        </svg>
-                                    </button>
+                                    @auth
+                                        <button type="submit" 
+                                                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl font-black text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center space-x-3 group">
+                                            <span>Book This {{ $car->brand }} Now</span>
+                                            <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                            </svg>
+                                        </button>
+                                    @else
+                                        <a href="{{ route('login') }}" 
+                                           class="w-full bg-slate-900 hover:bg-slate-800 text-white py-4 rounded-2xl font-black text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center space-x-3 group">
+                                            <span>Login to Book</span>
+                                            <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                                            </svg>
+                                        </a>
+                                        <p class="text-center text-xs text-slate-500 mt-2 font-medium">You need to be logged in to make a reservation</p>
+                                    @endauth
                                     <div class="flex items-center justify-center space-x-6 mt-6">
                                         <div class="flex items-center text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                                             <svg class="w-3 h-3 mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.9L10 1.154l7.834 3.746v5.203c0 5.091-3.334 9.854-7.834 11.052-4.5-1.198-7.834-5.961-7.834-11.052V4.9zM10 8a1 1 0 100-2 1 1 0 000 2zm1 2H9v4h2v-4z" clip-rule="evenodd"/></svg>
